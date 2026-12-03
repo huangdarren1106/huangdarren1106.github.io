@@ -518,6 +518,8 @@ smartadserver.com, 5302, RESELLER, 060d053dcf45cbf3
 
 #360Playvid
 360playvid.com, 22921845643, DIRECT
+optimovid.com, 22921845643, DIRECT
+google.com, pub-4104675640276663, RESELLER, f08c47fec0942fa0
 smartadline.com, 22921845643, DIRECT
 zippormedia.com, 22921845643, DIRECT
 added.tv, 22921845643, DIRECT
