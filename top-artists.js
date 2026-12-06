@@ -43,7 +43,13 @@ async function generateStaticHtml() {
 
     const today = new Date().toLocaleDateString('en-US', {
       month: 'long',
-      day: '2-digit',
+      day: 'numeric',
+      year: 'numeric',
+    });
+
+    const shortToday = new Date().toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
       year: 'numeric',
     });
 
@@ -72,8 +78,8 @@ async function generateStaticHtml() {
       }));
 
     const html = nunjucks.render('top-artists.njk', {
-      title: `Number 1 Artist On Spotify & Top Artists: ${today}`,
-      description: `Discover the top Spotify artists in ${today}! Explore ${currentYear}’s hottest hits: from the number 1 artist on Spotify to top 10 artists and beyond.`,
+      title: `Number 1 Artist on Spotify Today & Top 10 Artists: ${shortToday}`,
+      description: `${topArtist.name} is the number 1 artist on Spotify today (${today}). See the top 10 artists on Spotify by monthly listeners and who gained the most.`,
       image: 'https://huangdarren1106.github.io/top-spotify-artists.jpg',
       url: 'https://huangdarren1106.github.io/top-spotify-artists',
       updated_at: today,

@@ -54,7 +54,7 @@ function page(p, dir) {
   const part = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
   return [
     partial('head-start'),
-    `  <title>${esc(p.title)}</title>\n  <meta name="description" content="${esc(p.description)}">\n\n  <meta name="robots" content="index, follow">\n\n  `,
+    `  <title>${esc(p.title)}</title>\n  <meta name="description" content="${esc(p.description)}">\n\n  <meta name="robots" content="${p.robots || 'index, follow'}">\n\n  `,
     metaBlock(p),
     partial('head-mid'),
     part('head.html'),
@@ -106,7 +106,7 @@ for (const slug of slugs) {
   const dir = path.join(pagesDir, slug);
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'page.json'), 'utf8'));
   write(`${slug}.html`, page(meta, dir));
-  if (!NON_INDEXABLE.has(slug)) INDEXABLE.push(slug === 'index' ? SITE : `${SITE}/${slug}`);
+  if (!NON_INDEXABLE.has(slug) && !/noindex/.test(meta.robots || '')) INDEXABLE.push(slug === 'index' ? SITE : `${SITE}/${slug}`);
 }
 
 const rawDir = path.join(SRC, 'raw');
