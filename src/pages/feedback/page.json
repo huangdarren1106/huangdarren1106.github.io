@@ -2,5 +2,6 @@
   "title": "Share your feedback on Spotify Pie",
   "description": "Leave the feedback about Spotify Pie",
   "image": "https://huangdarren1106.github.io/",
-  "url": "https://huangdarren1106.github.io/feedback"
+  "url": "https://huangdarren1106.github.io/feedback",
+  "robots": "noindex, follow"
 }
