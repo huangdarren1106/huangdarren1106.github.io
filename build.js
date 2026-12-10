@@ -109,9 +109,14 @@ for (const slug of slugs) {
   if (!NON_INDEXABLE.has(slug) && !/noindex/.test(meta.robots || '')) INDEXABLE.push(slug === 'index' ? SITE : `${SITE}/${slug}`);
 }
 
+// Current built app script, from the build manifest (not a hard-coded hash).
+const appFile = JSON.parse(fs.readFileSync(path.join(OUT, 'build', 'manifest.json'), 'utf8'))['resources/js/app.js'].file;
+const appUrl = `${SITE}/build/${appFile}`;
+const appAssets = `<link rel="modulepreload" href="${appUrl}" /><script type="module" src="${appUrl}"></script>`;
+
 const rawDir = path.join(SRC, 'raw');
 for (const f of fs.readdirSync(rawDir).sort()) {
-  write(f, read('raw', f));
+  write(f, read('raw', f).replace('{{APP_ASSETS}}', appAssets));
   if (f.endsWith('.html') && f !== '404.html') INDEXABLE.push(`${SITE}/${f.replace(/\.html$/, '')}`);
 }
 

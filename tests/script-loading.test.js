@@ -5,8 +5,7 @@ const path = require('path');
 
 // Rule: outside scripts load async/defer and never block page render.
 // The Tailwind Play CDN is gone (built CSS now), so there is no sync exception for it.
-// onnetwork.tv's /feed widget is a document.write loader: async would break it, and it is not an ad unit we may touch.
-const SYNC_OK = [/^https:\/\/video\.onnetwork\.tv\//];
+const SYNC_OK = [];
 const roots = ['src', 'views', 'docs'];
 const exts = new Set(['.html', '.njk']);
 
@@ -50,4 +49,13 @@ test('no outside <script src> without async/defer in templates or built pages', 
     }
   }
   assert.deepStrictEqual(problems, []);
+});
+
+test('/feed loads d3 before Alpine and references an app script that exists', () => {
+  const root = path.join(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'docs', 'feed.html'), 'utf8');
+  assert.ok(html.indexOf('d3js.org/d3') > -1 && html.indexOf('d3js.org/d3') < html.indexOf('alpinejs'));
+  const apps = [...html.matchAll(/build\/assets\/(app-[\w-]+\.js)/g)].map((m) => m[1]);
+  assert.ok(apps.length > 0);
+  for (const a of apps) assert.ok(fs.existsSync(path.join(root, 'docs', 'build', 'assets', a)), a);
 });
