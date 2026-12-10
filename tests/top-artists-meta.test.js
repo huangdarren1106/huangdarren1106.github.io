@@ -19,9 +19,9 @@ test('top-spotify-artists description opens with the number 1 artist and has no 
   assert.doesNotMatch(desc, / 0\d, \d{4}/);
 });
 
-test('feedback and subscribe are noindex and out of the sitemap; other pages stay indexable', () => {
+test('feedback, subscribe and callback are noindex and out of the sitemap; other pages stay indexable', () => {
   const sitemap = docs('sitemap.xml');
-  for (const slug of ['feedback', 'subscribe']) {
+  for (const slug of ['feedback', 'subscribe', 'callback']) {
     assert.match(docs(`${slug}.html`), /<meta name="robots" content="noindex, follow">/);
     assert.doesNotMatch(sitemap, new RegExp(`<loc>https://huangdarren1106.github.io/${slug}</loc>`));
   }
