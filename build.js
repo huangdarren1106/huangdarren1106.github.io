@@ -52,8 +52,9 @@ function metaBlock(p) {
 
 function page(p, dir) {
   const part = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
+  const first = fs.existsSync(path.join(dir, 'head-first.html')) ? part('head-first.html') : '';
   return [
-    partial('head-start'),
+    partial('head-start').replace('<head>\n', '<head>\n' + first),
     `  <title>${esc(p.title)}</title>\n  <meta name="description" content="${esc(p.description)}">\n\n  <meta name="robots" content="${p.robots || 'index, follow'}">\n\n  `,
     metaBlock(p),
     partial('head-mid'),

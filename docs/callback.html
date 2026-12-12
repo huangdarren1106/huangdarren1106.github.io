@@ -2,6 +2,17 @@
 <html lang="en">
 
 <head>
+  <script>
+    ;(function () {
+      if (!/access_token=/.test(location.hash)) return
+      var t = new URLSearchParams(location.hash.slice(1)).get('access_token')
+      try {
+        if (t) localStorage.setItem('token', t)
+        window.__callbackToken = t
+      } catch (e) {}
+      history.replaceState(null, '', location.pathname + location.search)
+    })()
+  </script>
   <meta name="yandex-verification" content="9ef8f53bc75f51e1" />
   <meta name="ahrefs-site-verification" content="f9805fd529e993ad2b1929b09f27c0b69fbda9fad04acead603f2847527f3b52">
   <meta charset="UTF-8">
@@ -642,10 +653,8 @@
           loading: false,
           countdown: 5,
           async init() {
-            const urlParams = new URLSearchParams(window.location.hash.substring(1));
-            this.token = urlParams.get('access_token');
+            this.token = window.__callbackToken || null;
             if (this.token) {
-              localStorage.setItem('token', this.token);
               this.loading = true;
               // start countdown
               setInterval(() => {

@@ -1,0 +1,11 @@
+  <script>
+    ;(function () {
+      if (!/access_token=/.test(location.hash)) return
+      var t = new URLSearchParams(location.hash.slice(1)).get('access_token')
+      try {
+        if (t) localStorage.setItem('token', t)
+        window.__callbackToken = t
+      } catch (e) {}
+      history.replaceState(null, '', location.pathname + location.search)
+    })()
+  </script>
