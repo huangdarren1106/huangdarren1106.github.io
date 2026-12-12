@@ -8,10 +8,8 @@
           loading: false,
           countdown: 5,
           async init() {
-            const urlParams = new URLSearchParams(window.location.hash.substring(1));
-            this.token = urlParams.get('access_token');
+            this.token = window.__callbackToken || null;
             if (this.token) {
-              localStorage.setItem('token', this.token);
               this.loading = true;
               // start countdown
               setInterval(() => {
