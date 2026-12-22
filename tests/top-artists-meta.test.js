@@ -6,17 +6,15 @@ const path = require('path');
 const docs = (f) => fs.readFileSync(path.join(__dirname, '..', 'docs', f), 'utf8');
 const tag = (html, re) => (html.match(re) || [])[1];
 
-test('top-spotify-artists title names today and the top 10, with a short date', () => {
+test('top-spotify-artists keeps the pre-SP-2955 title (SP-2961 revert)', () => {
   const html = docs('top-spotify-artists.html');
   const title = tag(html, /<title>([^<]*)<\/title>/).replace(/&amp;/g, '&');
-  assert.match(title, /^Number 1 Artist on Spotify Today & Top 10 Artists: [A-Z][a-z]{2} \d{1,2}, \d{4}$/);
-  assert.ok(title.length <= 65, `title is ${title.length} chars`);
+  assert.match(title, /^Number 1 Artist On Spotify & Top Artists: [A-Z][a-z]+ \d{2}, \d{4}$/);
 });
 
-test('top-spotify-artists description opens with the number 1 artist and has no zero-padded day', () => {
+test('top-spotify-artists keeps the pre-SP-2955 description', () => {
   const desc = tag(docs('top-spotify-artists.html'), /<meta name="description" content="([^"]*)"/);
-  assert.match(desc, /^.+ is the number 1 artist on Spotify today \([A-Z][a-z]+ \d{1,2}, \d{4}\)\./);
-  assert.doesNotMatch(desc, / 0\d, \d{4}/);
+  assert.match(desc, /^Discover the top Spotify artists in [A-Z][a-z]+ \d{2}, \d{4}! Explore \d{4}’s hottest hits/);
 });
 
 test('feedback, subscribe and callback are noindex and out of the sitemap; other pages stay indexable', () => {
